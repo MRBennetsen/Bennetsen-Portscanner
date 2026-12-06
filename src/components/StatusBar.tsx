@@ -26,7 +26,9 @@ export const StatusBar: React.FC<StatusBarProps> = ({
   updateStatus,
   onUpdateClick,
 }) => {
-  const pct = totalChecks > 0 ? Math.min(100, Math.round((completedChecks / totalChecks) * 100)) : 0;
+  const safeCompleted = completedChecks ?? 0;
+  const safeTotal = totalChecks ?? 0;
+  const pct = safeTotal > 0 ? Math.min(100, Math.round((safeCompleted / safeTotal) * 100)) : 0;
 
   return (
     <footer className="statusbar">
@@ -35,7 +37,7 @@ export const StatusBar: React.FC<StatusBarProps> = ({
           {isScanning ? `SCANNING ${pct}%` : 'READY'}
         </span>
         <span className="status-item mono">
-          {totalChecks > 0 ? `${completedChecks.toLocaleString()} / ${totalChecks.toLocaleString()} checks` : 'Idle'}
+          {safeTotal > 0 ? `${safeCompleted.toLocaleString()} / ${safeTotal.toLocaleString()} checks` : 'Idle'}
         </span>
         <span className="status-item">Hosts: {hostsCount}</span>
         <span className="status-item">Open Ports: {openPortsCount}</span>

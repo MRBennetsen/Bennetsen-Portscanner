@@ -80,6 +80,11 @@ func ListInterfaces() ([]NetworkInterface, error) {
 		if vi != vj {
 			return !vi
 		}
+		mi := result[i].HostCount > 1
+		mj := result[j].HostCount > 1
+		if mi != mj {
+			return mi
+		}
 		return result[i].Name < result[j].Name
 	})
 
@@ -90,7 +95,13 @@ func isVirtualInterfaceName(name string) bool {
 	low := strings.ToLower(name)
 	virtualPrefixes := []string{"docker", "br-", "veth", "virbr", "vmnet", "vbox", "tun", "tap", "tailscale", "wg"}
 	for _, p := range virtualPrefixes {
-		if strings.HasPrefix(low, p) || strings.Contains(low, "wsl") || strings.Contains(low, "hyper-v") {
+		if strings.HasPrefix(low, p) {
+			return true
+		}
+	}
+	virtualSubstrings := []string{"wsl", "hyper-v", "wireguard", "vpn", "zerotier", "hamachi"}
+	for _, s := range virtualSubstrings {
+		if strings.Contains(low, s) {
 			return true
 		}
 	}

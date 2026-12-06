@@ -243,3 +243,20 @@ func TestRunScanWithICMPAndARPFlags(t *testing.T) {
 		t.Fatalf("expected host and done events, got sawHost=%v sawDone=%v", sawHost, sawDone)
 	}
 }
+
+func TestProgressEventIncludesZeroCompleted(t *testing.T) {
+	raw, err := json.Marshal(ScanEvent{
+		Type:      "progress",
+		Completed: 0,
+		Total:     100,
+		HostsUp:   0,
+		OpenPorts: 0,
+	})
+	if err != nil {
+		t.Fatalf("marshal failed: %v", err)
+	}
+	s := string(raw)
+	if !strings.Contains(s, `"completed":0`) {
+		t.Fatalf("expected serialized JSON to include \"completed\":0, got %s", s)
+	}
+}

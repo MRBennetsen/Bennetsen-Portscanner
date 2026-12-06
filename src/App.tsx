@@ -111,7 +111,7 @@ export const App: React.FC = () => {
     })();
 
     const offStart = window.api.onScanStart((ev) => {
-      setTotalChecks(ev.totalChecks);
+      setTotalChecks(ev.totalChecks ?? 0);
       setCompletedChecks(0);
     });
 
@@ -124,14 +124,14 @@ export const App: React.FC = () => {
     });
 
     const offProgress = window.api.onScanProgress((ev) => {
-      setCompletedChecks(ev.completed);
-      if (ev.total > 0) setTotalChecks(ev.total);
+      setCompletedChecks(ev.completed ?? 0);
+      if ((ev.total ?? 0) > 0) setTotalChecks(ev.total);
     });
 
     const offDone = window.api.onScanDone((ev) => {
-      setCompletedChecks(ev.completed);
-      if (ev.total > 0) setTotalChecks(ev.total);
-      setDurationMs(ev.durationMs);
+      setCompletedChecks(ev.completed ?? 0);
+      if ((ev.total ?? 0) > 0) setTotalChecks(ev.total);
+      setDurationMs(ev.durationMs ?? 0);
       setIsScanning(false);
     });
 

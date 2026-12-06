@@ -48,10 +48,10 @@ type ScanEvent struct {
 	Type         string      `json:"type"`
 	TotalTargets int         `json:"totalTargets,omitempty"`
 	TotalChecks  int         `json:"totalChecks,omitempty"`
-	Completed    int64       `json:"completed,omitempty"`
+	Completed    int64       `json:"completed"`
 	Total        int         `json:"total,omitempty"`
-	HostsUp      int64       `json:"hostsUp,omitempty"`
-	OpenPorts    int64       `json:"openPorts,omitempty"`
+	HostsUp      int64       `json:"hostsUp"`
+	OpenPorts    int64       `json:"openPorts"`
 	DurationMs   int64       `json:"durationMs,omitempty"`
 	Host         *HostResult `json:"host,omitempty"`
 	Message      string      `json:"message,omitempty"`
