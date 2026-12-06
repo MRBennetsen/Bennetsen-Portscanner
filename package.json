@@ -1,6 +1,6 @@
 {
   "name": "bennetsen-portscanner",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Fast concurrent cross-platform network and port scanner with a VS Code-inspired desktop UI",
   "main": "dist-electron/main.js",
   "homepage": "https://github.com/MRBennetsen/Bennetsen-Portscanner",
